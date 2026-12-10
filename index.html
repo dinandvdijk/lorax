@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laden...</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        /* Lokscherm om een klik af te dwingen */
+        #lokscherm {
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            padding: 20px;
+        }
+        .knop {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        /* De afbeelding die pas verschijnt na de klik */
+        #prank-afbeelding {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lokscherm" onclick="startPrank()">
+        <h2>Verificatie vereist</h2>
+        <p>Klik hieronder om door te gaan naar de inhoud.</p>
+        <button class="knop">Doorgaan</button>
+    </div>
+
+    <img id="prank-afbeelding" src="plaatje.jpg" alt="Prank">
+    <audio id="prank-audio" src="geluid.mp3" loop></audio>
+
+    <script>
+        function startPrank() {
+            // Verberg het lokscherm
+            document.getElementById('lokscherm').style.display = 'none';
+            
+            // Toon de afbeelding schermvullend
+            const img = document.getElementById('prank-afbeelding');
+            img.style.display = 'block';
+
+            // Zet audio op maximaal browser-volume en speel af
+            const audio = document.getElementById('prank-audio');
+            audio.volume = 1.0; 
+            audio.play();
+
+            // Probeer de browser op volledig scherm te zetten
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+        }
+    </script>
+
+</body>
+</html>
