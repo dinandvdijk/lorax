@@ -5,73 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laden...</title>
     <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            background-color: #000;
+        body {
             display: flex;
             justify-content: center;
             align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
             font-family: Arial, sans-serif;
-            overflow: hidden;
-        }
-        /* Lokscherm om een klik af te dwingen */
-        #lokscherm {
-            color: white;
             text-align: center;
-            cursor: pointer;
-            padding: 20px;
         }
-        .knop {
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
             background-color: #007bff;
             color: white;
             border: none;
-            padding: 15px 30px;
-            font-size: 18px;
-            border-radius: 5px;
-            cursor: pointer;
-            margin-top: 15px;
-        }
-        /* De afbeelding die pas verschijnt na de klik */
-        #prank-afbeelding {
-            display: none;
-            width: 100vw;
-            height: 100vh;
-            object-fit: cover;
+            border-radius: 8px;
         }
     </style>
 </head>
 <body>
 
-    <div id="lokscherm" onclick="startPrank()">
-        <h2>Verificatie vereist</h2>
-        <p>Klik hieronder om door te gaan naar de inhoud.</p>
-        <button class="knop">Doorgaan</button>
+    <div id="content">
+        <h2>Beveiligingscontrole</h2>
+        <p>Klik op de knop om te bevestigen dat je geen robot bent.</p>
+        <button onclick="startPrank()">Ik ben geen robot</button>
     </div>
 
-    <img id="prank-afbeelding" src="plaatje.jpg" alt="Prank">
-    <audio id="prank-audio" src="geluid.mp3" loop></audio>
+    <audio id="prankAudio" src="let-it-grow-the-lorax-meme.mp3" loop></audio>
 
     <script>
         function startPrank() {
-            // Verberg het lokscherm
-            document.getElementById('lokscherm').style.display = 'none';
-            
-            // Toon de afbeelding schermvullend
-            const img = document.getElementById('prank-afbeelding');
-            img.style.display = 'block';
-
-            // Zet audio op maximaal browser-volume en speel af
-            const audio = document.getElementById('prank-audio');
-            audio.volume = 1.0; 
+            const audio = document.getElementById('prankAudio');
+            audio.volume = 1.0; // Zet het browser-volume op 100% (max)
             audio.play();
-
-            // Probeer de browser op volledig scherm te zetten
-            if (document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen().catch(() => {});
-            }
+            
+            // Optioneel: verander de tekst na het klikken
+            document.getElementById('content').innerHTML = "<h1>GOTCHA! 😂</h1>";
         }
     </script>
 
